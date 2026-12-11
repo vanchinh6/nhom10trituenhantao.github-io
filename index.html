@@ -401,9 +401,9 @@ main{display:flex;flex-direction:column}
   <div class="head"><h2>Chia sẻ cho bạn bè</h2><p class="lead">Mỗi lượt chia sẻ giúp nhiều người biết thêm về Thác Đá Hàn và MIT.</p></div>
   <div class="cta">
     <a class="btn" id="sh-fb" href="#share" target="_blank" rel="noopener">Chia sẻ Facebook</a>
-    <button type="button" class="btn ghost" id="sh-zalo">Chia sẻ Zalo</button>
     <button type="button" class="btn ghost" id="sh-copy">Sao chép link</button>
-    <a class="btn ghost" data-link="socialUrl" href="#share" hidden>Trang của nhóm</a>
+    <a class="btn ghost" data-link="tiktokUrl" href="#share" hidden>TikTok của nhóm</a>
+    <a class="btn ghost" data-link="facebookUrl" href="#share" hidden>Facebook của nhóm</a>
   </div>
 </div></section>
 
@@ -416,7 +416,7 @@ main{display:flex;flex-direction:column}
   <div class="foot-grid">
     <div><p class="foot-brand">Thác Đá Hàn × MIT</p><p>Bộ ảnh AI về khu du lịch Thác Đá Hàn và khảo sát nhận diện thương hiệu Trường Đại học Công nghệ Miền Đông, do sinh viên Nhóm 7, lớp 26GD thực hiện.</p></div>
     <div><h4>Khám phá</h4><ul><li><a href="#gallery">Bộ ảnh</a></li><li><a href="#story">Câu chuyện</a></li><li><a href="#survey">Làm khảo sát</a></li><li><a href="#mit">Sổ tay</a></li></ul></div>
-    <div><h4>Lưu ý</h4><p>Đây là sản phẩm học tập, không phải trang chính thức của nhà trường. Ảnh AI chỉ mang tính minh họa, không thay thế ảnh chụp thực địa.</p></div>
+    <div><h4>Theo dõi nhóm</h4><ul><li><a data-link="tiktokUrl" href="#share" hidden>TikTok</a></li><li><a data-link="facebookUrl" href="#share" hidden>Facebook</a></li></ul><h4 style="margin-top:18px">Lưu ý</h4><p>Đây là sản phẩm học tập, không phải trang chính thức của nhà trường. Ảnh AI chỉ mang tính minh họa, không thay thế ảnh chụp thực địa.</p></div>
   </div>
   <p class="foot-bot">© 2026 Nhóm 7, lớp 26GD · Khoa Công nghệ Kỹ thuật, Trường Đại học Công nghệ Miền Đông · Học phần Trí tuệ nhân tạo và các ứng dụng</p>
 </div></footer>
@@ -443,7 +443,8 @@ main{display:flex;flex-direction:column}
 var CONFIG={
   surveyEndpoint:'', // dán link Google Apps Script (Web app) để nhận câu trả lời vào Google Sheets
   schoolUrl:'',      // link website/trang tuyển sinh của trường
-  socialUrl:'',      // link trang Facebook/TikTok của nhóm
+  tiktokUrl:'https://www.tiktok.com/@chnh_nguyn',      // link TikTok của nhóm
+  facebookUrl:'https://www.facebook.com/share/1A6f7mcc3v/', // link Facebook của nhóm
   siteUrl:'',        // link trang web sau khi đưa lên mạng, dùng cho nút chia sẻ
   // 3 điểm nổi bật của trường (lấy từ thông tin chính thức). Để trống thì phần này tự ẩn.
   // Ví dụ: [{t:'Tiêu đề',d:'Mô tả ngắn'},{t:'...',d:'...'},{t:'...',d:'...'}]
@@ -661,7 +662,6 @@ function copyLink(){
 }
 $('sh-fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(siteUrl());
 $('sh-copy').addEventListener('click',copyLink);
-$('sh-zalo').addEventListener('click',function(){var u=siteUrl();try{navigator.clipboard.writeText(u).then(function(){toast('Đã sao chép link, hãy dán vào Zalo');},function(){toast('Hãy sao chép link: '+u);});}catch(e){toast('Hãy sao chép link: '+u);}});
 Array.prototype.forEach.call(document.querySelectorAll('[data-link]'),function(a){
   var u=CONFIG[a.getAttribute('data-link')];
   if(u){a.href=u;a.target='_blank';a.rel='noopener';a.hidden=false;}else{a.hidden=true;}
