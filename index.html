@@ -29,7 +29,7 @@ h1,h2,h3{font-family:var(--fd);line-height:1.15;margin:0;text-wrap:balance}
 .btn.sm{min-height:38px;padding:0 16px;font-size:14px}
 .btn:hover{filter:brightness(1.06)}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.top{position:sticky;top:0;z-index:20;background:var(--bg-blur);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:100;background:var(--bg-blur);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:16px;min-height:58px}
 .brand{font:700 17px var(--fd);text-decoration:none;white-space:nowrap}
 .top nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
@@ -108,7 +108,7 @@ h1,h2,h3{font-family:var(--fd);line-height:1.15;margin:0;text-wrap:balance}
 @media(max-width:820px){.pg h3{font-size:1.4rem}}
 
 /* Chồng ảnh */
-#gallery{overflow-x:clip}.stack-wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:34px;align-items:center}
+#gallery,#story{overflow-x:clip}.stack-wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:34px;align-items:center}
 .stack{--sh:clamp(280px,38vw,420px);position:relative;height:calc(var(--sh) + 44px);outline:none;touch-action:pan-y}
 .scard{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;transition:transform .55s cubic-bezier(.3,.8,.3,1),opacity .45s,filter .45s}
 .sc-in{position:relative;display:block;padding:0;border:4px solid var(--ink);border-radius:20px;background:var(--ink);overflow:hidden;box-shadow:6px 6px 0 var(--ink);line-height:0;max-width:92%;color:inherit;pointer-events:none}
@@ -116,12 +116,10 @@ h1,h2,h3{font-family:var(--fd);line-height:1.15;margin:0;text-wrap:balance}
 .sc-in img{display:block;width:auto;height:auto;max-width:100%;max-height:var(--sh)}
 .sc-in .ai{position:absolute;left:10px;top:10px;line-height:1.4;border:2px solid var(--ink)}
 .scard[data-d="0"]{transform:none;opacity:1}
-.scard[data-d="1"]{transform:translate(32px,12px) rotate(5deg) scale(.94);filter:brightness(.86)}
-.scard[data-d="2"]{transform:translate(-30px,18px) rotate(-5deg) scale(.88);filter:brightness(.74)}
-.scard[data-d="3"]{transform:translate(0,26px) scale(.82);opacity:0}
+.scard[data-d="1"],.scard[data-d="2"],.scard[data-d="3"]{transform:scale(.92);opacity:0}
 .scard.fly{transform:translate(-118%,-6%) rotate(-16deg)!important;opacity:0!important}
 .scard.noanim{transition:none!important}
-.stack-side{display:flex;flex-direction:column;gap:18px;min-width:0}
+.stack>.sheet{z-index:1}.stack>.sheet.s2{z-index:0}.stack-side{display:flex;flex-direction:column;gap:18px;min-width:0}
 .stack-cap{transition:opacity .28s,transform .28s;min-height:150px}
 .stack-cap.swap{opacity:0;transform:translateY(10px)}
 .stack-cap h4{margin:10px 0 8px;font:800 1.5rem/1.2 var(--fd)}.stack-cap p{margin:0 0 6px;font-size:15px;line-height:1.5}
@@ -162,14 +160,46 @@ h1,h2,h3{font-family:var(--fd);line-height:1.15;margin:0;text-wrap:balance}
 .flat .pg.in-r{animation:inr .45s cubic-bezier(.2,.8,.3,1)}.flat .pg.in-l{animation:inl .45s cubic-bezier(.2,.8,.3,1)}
 .flat .pg.cover{min-height:520px}
 @media(prefers-reduced-motion:reduce){.scard,.leaf,.stack-cap,.flat .pg{transition:none!important;animation:none!important}}
+.top nav{min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}.deckrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.deckcol{display:flex;flex-direction:column;align-items:center;min-width:0}
+.story-side h3{margin:0 0 14px;font:800 1.5rem var(--fd)}
+.stops{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.stops button{width:100%;text-align:left;display:flex;gap:12px;align-items:center;min-height:48px;padding:6px 14px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:700 15px var(--fb);cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}
+.stops button[aria-current=true]{background:#ffd23f;transform:translateX(10px);box-shadow:4px 4px 0 var(--ink)}
+.quick{padding:16px 18px;border:3px solid var(--ink);border-radius:18px;background:#fff;box-shadow:5px 5px 0 var(--ink)}
+.quick h4{margin:0 0 8px;font:800 1.05rem var(--fd)}.quick ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14.5px;line-height:1.45}
+@media(max-width:820px){.deckrow{grid-template-columns:1fr;gap:28px}.stops button[aria-current=true]{transform:none}}
+.bk-img{max-height:240px}.pg p,.bk-list li{font-size:15px}
+.pg.backcover{background:radial-gradient(circle at 70% 18%,#1d5a8c,#0b2a47 70%);color:#fff;border-color:#06121f;justify-content:space-between;align-items:center;text-align:center;padding:34px 30px;gap:8px}
+.pg.backcover::before{content:"";position:absolute;inset:12px;border:2px solid #ffd23f;border-radius:12px 0 0 12px;pointer-events:none}
+.pg.backcover::after{content:"";position:absolute;right:0;top:0;bottom:0;width:18px;background:linear-gradient(270deg,#06121f,rgba(6,18,31,0))}
+.face.back .pg.backcover{box-shadow:-8px 0 0 #06121f}
+.pg.backcover .kick{color:#ffd23f;letter-spacing:.1em}.pg.backcover .pn{display:none}
+.bc-s{font-size:2.5rem}
+.bc-fall{position:relative;width:190px;height:130px;border:3px solid #ffd23f;border-radius:18px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 3px,transparent 3px 12px),linear-gradient(#2a74ad,#0b2a47);display:grid;place-items:end center;padding-bottom:12px;overflow:hidden}
+.bc-pill{padding:3px 12px;border-radius:99px;background:#ffd23f;color:#0b1f33;font:800 13px var(--fb);box-shadow:2px 2px 0 #06121f}
+.bc-meta{display:grid;gap:4px}.bc-meta .cv-sub{font-size:12.5px;color:#cfe0ef}.bc-meta .bc-note{margin-top:6px;font-size:11.5px;color:#9fb8cf}
+.bc-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.bk-btn.alt{background:#fff}
+a.bk-btn{display:inline-grid;place-items:center;text-decoration:none;font-size:15px}
+.flat .pg.backcover::before{border-radius:12px}.flat .pg.backcover{min-height:520px}
 .railwrap{margin-top:4px}
-.rail{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(20px,calc((100vw - 1080px)/2)) 18px;scroll-padding:0 max(20px,calc((100vw - 1080px)/2));scrollbar-width:thin}
+.stack,.deckbox{isolation:isolate}.deckbox{position:relative;width:min(380px,88vw);margin:8px auto 0}
+.deck{position:relative;outline:none;transition:height .45s;touch-action:pan-y}
+.deck .card{position:absolute;left:0;top:0;width:100%;flex:none;transition:transform .55s cubic-bezier(.3,.8,.3,1),opacity .45s}
+.deck .card[data-d="0"]{opacity:1;transform:none}
+.deck .card:not([data-d="0"]){opacity:0;transform:scale(.92);pointer-events:none}
+.deck .card.fly{transform:translate(-125%,-4%) rotate(-14deg)!important;opacity:0!important}
+.deck .card.noanim{transition:none!important}
+.sheet{position:absolute;left:50%;top:50%;box-sizing:border-box;background:#fffdf6;border:4px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);transition:width .5s,height .5s}
+.sheet.s1{transform:translate(-50%,-50%) translate(26px,12px) rotate(4deg);z-index:2}
+.sheet.s2{transform:translate(-50%,-50%) translate(-24px,16px) rotate(-4deg);z-index:1;background:#f1e8cb}
+.deck{z-index:3}
 .card{flex:0 0 min(300px,80vw);min-width:0;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
 .card img{display:block;width:100%;height:auto}
 .cb{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .cb h3{font-size:1.15rem}.cb p{font-size:15px;color:var(--muted)}.cb .btn{align-self:flex-start;margin-top:auto}
 .step{font:600 12px var(--fb);color:var(--accent)}
-.railbtns{display:flex;gap:10px;margin-top:4px}
+.railbtns{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:26px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;min-width:0}
 .panel h3{font-size:1.2rem;margin-bottom:12px}.panel.dashed{border-style:dashed;border-color:var(--line-strong)}
@@ -309,17 +339,22 @@ main{display:flex;flex-direction:column}
 
 <section id="story" class="sec"><div class="wrap">
   <div class="head"><h2>Một ngày ở Thác Đá Hàn</h2>
-  <p class="lead">Vuốt ngang để xem câu chuyện, theo kiểu bạn vẫn lướt trên TikTok và Facebook.</p></div>
+  <p class="lead">Bấm nút hoặc vuốt để lật từng thẻ câu chuyện, theo kiểu bạn vẫn lướt trên TikTok và Facebook.</p></div>
 </div>
-<div class="railwrap">
-  <div class="rail" id="rail" tabindex="0" aria-label="Câu chuyện về Thác Đá Hàn, vuốt ngang hoặc dùng phím mũi tên">
+<div class="railwrap"><div class="deckrow wrap"><div class="deckcol">
+  <div class="deckbox" id="deckbox"><div class="sheet s1"></div><div class="sheet s2"></div>
+  <div class="deck" id="rail" tabindex="0" aria-label="Câu chuyện về Thác Đá Hàn, dùng nút hoặc phím mũi tên để lật thẻ">
     <article class="card"><img data-ph="4" data-alt="Thác Đá Hàn nhìn từ chân thác" alt=""><div class="cb"><span class="step">1 / 5</span><h3>Hai dòng thác, một câu chuyện</h3><p>Theo truyền thuyết, vùng này xưa là nơi người Mạ sinh sống và gắn với chuyện tình của một đôi trai gái. Thác Chàng và Thác Nàng được kể là hóa thân của họ.</p></div></article>
     <article class="card"><img data-ph="5" data-alt="Ghềnh đá và vũng nước phía hạ lưu" alt=""><div class="cb"><span class="step">2 / 5</span><h3>Ghềnh đá bazan, thác nhiều tầng</h3><p>Nước đổ qua từng triền đá, đọng lại thành những vũng nông giữa vườn cây ăn trái quen thuộc của miệt Trảng Bom.</p></div></article>
     <article class="card"><img data-ph="6" data-src="images/anh-08.jpg" data-alt="Khu cắm trại dưới tán cây" alt=""><div class="cb"><span class="step">3 / 5</span><h3>Cuối tuần dã ngoại</h3><p>Cắm trại, nướng BBQ, tát mương bắt cá, nghỉ chân ở chòi ven suối cùng nhóm bạn hoặc gia đình.</p></div></article>
     <article class="card"><img data-ph="3" data-alt="Dầu Giây × MIT: nơi tri thức bắt đầu hành trình lớn" alt=""><div class="cb"><span class="step">4 / 5</span><h3>Vì sao là Thác Đá Hàn?</h3><p>Thác nằm ở Trảng Bom, cùng địa bàn Đồng Nai với trường và là nơi giới trẻ hay tìm đến. Nhóm chọn kể câu chuyện về trường qua một địa điểm quen thuộc như vậy.</p></div></article>
     <article class="card"><img data-ph="2" data-src="images/anh-09.jpg" data-alt="Cổng Trường Đại học Công nghệ Miền Đông" alt=""><div class="cb"><span class="step">5 / 5</span><h3>Đến lượt bạn</h3><p>Xem xong rồi, bạn nhớ gì về trường? Một phút trả lời giúp nhóm biết trường đã được nhiều người biết đến chưa.</p><a class="btn sm" href="#survey">Làm khảo sát</a></div></article>
+  </div></div>
+  <div class="railbtns"><button type="button" class="btn ghost sm" id="rprev" aria-label="Thẻ trước">← Trước</button><span class="bk-lab" id="rcnt"></span><button type="button" class="btn ghost sm" id="rnext" aria-label="Thẻ sau">Sau →</button></div>
   </div>
-  <div class="railbtns wrap"><button type="button" class="btn ghost sm" id="rprev" aria-label="Thẻ trước">← Trước</button><button type="button" class="btn ghost sm" id="rnext" aria-label="Thẻ sau">Sau →</button></div>
+  <aside class="story-side"><h3>Hành trình 5 chặng</h3><ol class="stops" id="stops"></ol>
+    <div class="quick"><h4>Thác Đá Hàn nhanh gọn</h4><ul><li>Ở Trảng Bom, tỉnh Đồng Nai</li><li>Gồm ba dòng thác: thác Chàng, thác Nàng và thác Đá Hàn</li><li>Ghềnh đá bazan, thác nhiều tầng, vũng nước nông</li><li>Hợp để cắm trại và dã ngoại cuối tuần</li></ul></div>
+  </aside></div>
 </div></section>
 
 <section id="project" class="sec alt"><div class="wrap">
@@ -493,6 +528,7 @@ function makeStack(cat){
   var idx=[];PHOTOS.forEach(function(p,i){if(p.c===cat)idx.push(i);});
   var box=$('stack-'+cat),cap=$('cap-'+cat),thb=$('th-'+cat),cnt=$('cnt-'+cat),n=idx.length,cur=0,busy=false,quiet=false,cards=[],ths=[];
   if(!box||!n)return;
+  var sh1=el('div','sheet s1'),sh2=el('div','sheet s2');box.appendChild(sh2);box.appendChild(sh1);
   idx.forEach(function(i,k){
     var w=el('div','scard'),b=el('button','sc-in');b.type='button';b.setAttribute('aria-label','Xem ảnh lớn: '+PHOTOS[i].t);
     var im=mkImg(i,PHOTOS[i].t);im.loading='eager';b.appendChild(im);
@@ -502,7 +538,8 @@ function makeStack(cat){
     w.appendChild(b);box.appendChild(w);cards.push(w);
     var t=el('button','sth');t.type='button';t.setAttribute('aria-label','Chuyển tới ảnh '+(k+1)+': '+PHOTOS[i].t);t.appendChild(mkImg(i,''));t.addEventListener('click',function(){jump(k);});thb.appendChild(t);ths.push(t);
   });
-  function place(){cards.forEach(function(c,k){var d=(k-cur+n)%n;c.setAttribute('data-d',d>3?3:d);c.style.zIndex=20-d;});ths.forEach(function(t,k){t.setAttribute('aria-current',k===cur?'true':'false');});cnt.textContent=(cur+1)+' / '+n;}
+  function sizeSheets(){var c=cards[cur]&&cards[cur].querySelector('.sc-in');if(!c)return;[sh1,sh2].forEach(function(s){s.style.width=c.offsetWidth+'px';s.style.height=c.offsetHeight+'px';});}
+  function place(){sizeSheets();cards.forEach(function(c,k){var d=(k-cur+n)%n;c.setAttribute('data-d',d>3?3:d);c.style.zIndex=20-d;});ths.forEach(function(t,k){t.setAttribute('aria-current',k===cur?'true':'false');});cnt.textContent=(cur+1)+' / '+n;}
   function fill(){var p=PHOTOS[idx[cur]];cap.innerHTML='';cap.appendChild(el('span','ai cap-b',p.b||'Ảnh AI'));cap.appendChild(el('h4',null,p.t));if(p.d)cap.appendChild(el('p',null,p.d));
     if(p.c==='ai'){if(p.m)cap.appendChild(el('p','gmeta','Tạo bằng '+p.m));}else cap.appendChild(el('p','gmeta'+(p.s?'':' todo'),'Nguồn ảnh: '+(p.s||'đang bổ sung')));}
   function swapCap(ms){cap.classList.add('swap');setTimeout(function(){fill();cap.classList.remove('swap');},ms);}
@@ -514,6 +551,7 @@ function makeStack(cat){
   box.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){next();e.preventDefault();}else if(e.key==='ArrowLeft'){prev();e.preventDefault();}});
   var sx=null;box.addEventListener('pointerdown',function(e){sx=e.clientX;});
   box.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>45){quiet=true;setTimeout(function(){quiet=false;},350);if(dx<0)next();else prev();}});
+  if(window.ResizeObserver){var ro=new ResizeObserver(sizeSheets);cards.forEach(function(c){ro.observe(c.querySelector('.sc-in'));});}
   place();fill();
 }
 makeStack('ai');makeStack('real');
@@ -540,10 +578,22 @@ var tx=null;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX
 lb.addEventListener('touchend',function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)stepLb(dx<0?1:-1);});
 
 /* Carousel câu chuyện */
-var rail=$('rail');
-function railGo(d){var cards=rail.querySelectorAll('.card'),w=cards[0].getBoundingClientRect().width+16;rail.scrollBy({left:d*w,behavior:'smooth'});}
-$('rprev').addEventListener('click',function(){railGo(-1);});$('rnext').addEventListener('click',function(){railGo(1);});
-rail.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();railGo(1);}else if(e.key==='ArrowLeft'){e.preventDefault();railGo(-1);}});
+/* Câu chuyện: thẻ xếp chồng */
+(function(){
+var deck=$('rail'),box=$('deckbox'),cs=[].slice.call(deck.querySelectorAll('.card')),n=cs.length,cur=0,busy=false,cnt=$('rcnt');
+var sh=[].slice.call(box.querySelectorAll('.sheet'));
+var stops=$('stops'),sb=[];cs.forEach(function(c,k){var b=el('button');b.type='button';b.appendChild(el('b','bk-n',String(k+1)));b.appendChild(el('span',null,c.querySelector('h3').textContent));b.addEventListener('click',function(){jump(k);});var li=el('li');li.appendChild(b);stops.appendChild(li);sb.push(b);});
+function jump(k){if(busy||k===cur)return;busy=true;cur=k;place();setTimeout(function(){busy=false;},560);}
+function size(){var c=cs[cur];if(!c)return;var h=c.offsetHeight,w=c.offsetWidth;deck.style.height=h+'px';sh.forEach(function(s){s.style.width=w+'px';s.style.height=h+'px';});}
+function place(){cs.forEach(function(c,k){var d=(k-cur+n)%n;c.setAttribute('data-d',d>3?3:d);c.style.zIndex=20-d;c.inert=d!==0;});cnt.textContent=(cur+1)+' / '+n;sb.forEach(function(b,k){b.setAttribute('aria-current',k===cur?'true':'false');});size();}
+function next(){if(busy||n<2)return;busy=true;var t=cs[cur];t.classList.add('fly');setTimeout(function(){t.classList.add('noanim');cur=(cur+1)%n;place();t.classList.remove('fly');void t.offsetWidth;t.classList.remove('noanim');busy=false;},420);}
+function prev(){if(busy||n<2)return;busy=true;var k=(cur-1+n)%n,b=cs[k];b.classList.add('noanim','fly');void b.offsetWidth;b.classList.remove('noanim');cur=k;place();b.classList.remove('fly');setTimeout(function(){busy=false;},560);}
+$('rprev').addEventListener('click',prev);$('rnext').addEventListener('click',next);
+deck.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();next();}else if(e.key==='ArrowLeft'){e.preventDefault();prev();}});
+var sx=null;deck.addEventListener('pointerdown',function(e){sx=e.clientX;});deck.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){if(dx<0)next();else prev();}});
+if(window.ResizeObserver){var ro=new ResizeObserver(function(){size();});cs.forEach(function(c){ro.observe(c);});}
+window.addEventListener('resize',size);place();
+})();
 
 /* Khảo sát */
 var Q=[
@@ -628,7 +678,7 @@ function list(d,items){var u=T(d,'ul','bk-list');items.forEach(function(x,k){var
 function chips(d,arr){var c=T(d,'div','chipsrow');arr.forEach(function(x){c.appendChild(el('span',null,x));});}
 function tiles(d,arr){var t=T(d,'div','tiles');arr.forEach(function(x){var s=el('div');s.appendChild(el('b',null,x[0]));if(x[1])s.appendChild(el('span',null,x[1]));t.appendChild(s);});}
 var go;
-var TOC=[['Thác Đá Hàn ở đâu?',2],['Cảnh quan, không gian',3],['Dã ngoại cuối tuần',4],['Truyền thuyết',5],['Bốn chất liệu',6],['Vì sao gắn với MIT?',7],['MIT hình thành',8],['Giá trị, tầm nhìn',9],['MIT trong con số',10],['Quy trình 5 bước',11],['Quy tắc đồng bộ',12],['Dùng AI trách nhiệm',13],['Hạn chế, hướng đi',14],['Nguồn tham khảo',15]];
+var TOC=[['Thác Đá Hàn ở đâu?',2],['Cảnh quan, không gian',3],['Dã ngoại cuối tuần',4],['Truyền thuyết',5],['Bốn chất liệu',6],['Vì sao gắn với MIT?',7],['MIT hình thành',8],['Giá trị, tầm nhìn',9],['MIT trong con số',10],['Quy trình 5 bước',11],['Quy tắc đồng bộ',12],['Dùng AI trách nhiệm',13],['Hạn chế, hướng đi',14],['Nguồn tham khảo',15],['Lời kết',16]];
 var PAGES=[
  function(){var d=pg('cover');T(d,'span','kick','Bộ ảnh AI · Khảo sát nhận diện thương hiệu');var h=T(d,'div','cv-title');h.appendChild(el('span','cv-s','SỔ TAY'));h.appendChild(el('span','cv-m','Thác Đá Hàn × MIT'));
    var pl=T(d,'div','polar');pl.appendChild(ph(4,'Thác Đá Hàn nhìn từ chân thác'));T(d,'p','cv-by','Nhóm 7 · lớp 26GD');T(d,'p','cv-sub','Học phần Trí tuệ nhân tạo và các ứng dụng');return d;},
@@ -642,14 +692,19 @@ var PAGES=[
  function(){var d=pg();T(d,'span','kick','Kết nối');T(d,'h3',null,'Vì sao gắn với MIT?');d.appendChild(ph(0,'Sinh viên MIT bên Thác Đá Hàn'));list(d,['Cùng địa bàn Đồng Nai, gần gũi với sinh viên và người dân quanh trường.','Đối tượng trùng nhau: giới trẻ yêu thiên nhiên, thích check-in và chia sẻ trên mạng.','Ghềnh đá, thác nhiều tầng và cảnh cắm trại dễ kể thành câu chuyện ngắn trên mạng xã hội.']);T(d,'p','src','Ảnh trên là ảnh AI dàn dựng.');return d;},
  function(){var d=pg();T(d,'span','kick','Trường Đại học Công nghệ Miền Đông');T(d,'h3',null,'MIT hình thành');d.appendChild(ph(2,'Khuôn viên Trường Đại học Công nghệ Miền Đông','images/anh-05.jpg'));var u=T(d,'ul','tl');[['11/11/2013','Thành lập theo Quyết định số 2168/QĐ-TTg của Thủ tướng Chính phủ.'],['04/03/2014','Đi vào hoạt động theo Quyết định số 727/QĐ-BGDĐT của Bộ Giáo dục và Đào tạo.'],['07/09/2026','Khai giảng năm học 2026–2027, chào đón tân sinh viên khóa 26.']].forEach(function(x){var li=el('li');li.appendChild(el('b',null,x[0]));li.appendChild(document.createTextNode(x[1]));u.appendChild(li);});T(d,'p','src','Nguồn: mit.vn, Báo Tiền Phong.');return d;},
  function(){var d=pg();T(d,'span','kick','Trường Đại học Công nghệ Miền Đông');T(d,'h3',null,'Giá trị và tầm nhìn');tiles(d,[['Đoàn kết'],['Sáng tạo'],['Chất lượng'],['Hội nhập']]);T(d,'p',null,'Triết lý giáo dục: Sáng tạo – Hội nhập – Tinh thần khởi nghiệp – Học tập suốt đời.');T(d,'p',null,'Tầm nhìn (đến 2030): trở thành trường đại học thông minh, đa ngành, định hướng ứng dụng, dẫn đầu về kỹ thuật, công nghệ và đổi mới sáng tạo ở miền Nam.');T(d,'p',null,'Sứ mạng: đào tạo nhân lực chất lượng cao, giỏi kỹ năng và tư duy sáng tạo cho cả nước, nhất là Đông Nam Bộ và Đồng Nai.');T(d,'p','src','Nguồn: mit.vn (Tầm nhìn – Sứ mạng – Giá trị cốt lõi).');return d;},
- function(){var d=pg();T(d,'span','kick','Trường Đại học Công nghệ Miền Đông');T(d,'h3',null,'MIT trong con số');d.appendChild(ph(2,'Cổng trường','images/anh-09.jpg'));tiles(d,[['2013','năm thành lập'],['6','khối ngành'],['17','ngành đào tạo'],['10 ha','khuôn viên, phần lớn là cây xanh']]);T(d,'p',null,'MIT là trường đại học tư thục tại Đồng Nai.');T(d,'p','src','Nguồn: mit.vn, Báo SGGP.');return d;},
+ function(){var d=pg();T(d,'span','kick','Trường Đại học Công nghệ Miền Đông');T(d,'h3',null,'MIT trong con số');d.appendChild(ph(2,'Cổng trường','images/anh-09.jpg'));tiles(d,[['2013','năm thành lập'],['2014','bắt đầu hoạt động'],['Khoảng 10 ha','khuôn viên, phần lớn là cây xanh'],['Tư thục','trường đại học tại Đồng Nai']]);T(d,'p',null,'Số ngành đào tạo thay đổi theo từng năm tuyển sinh, bạn xem danh sách mới nhất trên trang tuyển sinh của trường.');T(d,'p','src','Nguồn: mit.vn; Báo SGGP (khuôn viên, bài đăng 21/08/2018).');return d;},
  function(){var d=pg();T(d,'span','kick','Dự án của Nhóm 7');T(d,'h3',null,'Quy trình 5 bước');list(d,['Xác định chủ đề: bộ ảnh đặc trưng Thác Đá Hàn.','Thu thập thông tin và hình ảnh từ các nguồn phù hợp.','Dùng công cụ AI để tạo ảnh gắn khung cảnh thác với ngôi trường.','Kiểm tra độ chính xác, chọn lọc và chỉnh sửa cho thống nhất.','Hoàn thiện sản phẩm và rà soát lại trước khi nộp.']);T(d,'p',null,'Công cụ: ChatGPT (bản miễn phí) để tạo ảnh, Gemini để tìm thông tin và soát lỗi chính tả.');return d;},
  function(){var d=pg();T(d,'span','kick','Dự án của Nhóm 7');T(d,'h3',null,'Quy tắc đồng bộ ảnh');list(d,['Bố cục: thác là điểm nhấn, cây xanh xung quanh tô điểm, chụp lúc trời sáng cho cảm giác sảng khoái.','Thứ tự prompt: Chủ thể → Hành động → Bối cảnh → Phong cách → Thông số kỹ thuật.','Một biến một lần: muốn đổi bối cảnh thì giữ nguyên kiểu dáng, ánh sáng, bảng màu.','Cụ thể thay cho tính từ cảm tính: tránh "đẹp", "sáng", hãy mô tả chi tiết.','Tránh tương phản mạnh: không để "sáng", "tối" và "âm u" trong cùng một prompt.','Kiểm tra bằng checklist: đặt ảnh cạnh nhau, so màu, hướng sáng, tỷ lệ, mức chi tiết.']);return d;},
  function(){var d=pg();T(d,'span','kick','Dự án của Nhóm 7');T(d,'h3',null,'Dùng AI có trách nhiệm');list(d,['Kiểm chứng: đối chiếu thông tin và hình ảnh với nguồn thật trước khi công bố.','Minh bạch: ghi rõ ảnh nào do AI tạo (nhãn "Ảnh AI").','Bảo mật: không đưa thông tin cá nhân hay tài liệu chưa được phép vào công cụ AI.','Bản quyền: không dùng nội dung của người khác khi chưa có quyền.']);T(d,'p',null,'AI có thể soạn bản nháp, nhưng quyết định cuối cùng và trách nhiệm thuộc về người đưa kết quả ra sử dụng.');return d;},
  function(){var d=pg();T(d,'span','kick','Dự án của Nhóm 7');T(d,'h3',null,'Hạn chế và hướng đi tiếp');T(d,'p',null,'Hạn chế:');list(d,['AI không nắm rõ địa hình, độ cao và hướng dòng chảy thật của thác nên có thể tạo chi tiết sai, như khối đá không tồn tại hoặc người quá to so với vách đá.','Nhóm chưa đo được mức tương tác thực tế trên mạng xã hội.']);T(d,'p',null,'Hướng đi tiếp:');list(d,['Chụp ảnh thực địa để đối chiếu với ảnh AI và ghi nguồn từng ảnh.','Làm thêm carousel kể chuyện, story và reel ngắn, rồi theo dõi lượt xem, lượt lưu, chia sẻ.','Người thiết kế giữ quyền quyết định cuối cùng, AI chỉ dùng cho bản nháp, ánh sáng và màu sắc.']);return d;},
- function(){var d=pg();T(d,'span','kick','Tra cứu ngày 10/12/2026');T(d,'h3',null,'Nguồn tham khảo');var u=T(d,'ul','srcl');
-   [['Về thác','toplist.vn, mia.vn, saigonstartravel.com, travelviet.net.vn'],['Về trường','mit.vn (Giới thiệu; Tầm nhìn – Sứ mạng – Giá trị cốt lõi), Báo SGGP (khuôn viên), Báo Tiền Phong (khai giảng 7/9/2026)'],['Về AI tạo sinh','datyso.com, indivisys.vn, fpt.ai (theo báo cáo)'],['Tài liệu gốc','Báo cáo kết thúc học phần Trí tuệ nhân tạo và các ứng dụng, Nhóm 7, lớp 26GD']].forEach(function(x){var li=el('li');li.appendChild(el('b',null,x[0]));li.appendChild(el('span',null,x[1]));u.appendChild(li);});
-   T(d,'p','src','Trang này là sản phẩm học tập, không phải trang chính thức của nhà trường hay khu du lịch. Thông tin có thể thay đổi, hãy xem nguồn chính thức.');var b=el('button','bk-btn','Về đầu sổ');b.type='button';b.style.alignSelf='flex-start';b.addEventListener('click',function(){go(0);});d.appendChild(b);return d;}
+ function(){var d=pg();T(d,'span','kick','Tra cứu ngày 11/12/2026');T(d,'h3',null,'Nguồn tham khảo');var u=T(d,'ul','srcl');
+   [['Về thác','toplist.vn, mia.vn, saigonstartravel.com, travelviet.net.vn'],['Về trường','mit.vn (Giới thiệu; Tầm nhìn – Sứ mạng – Giá trị cốt lõi), Báo SGGP (khuôn viên, 21/08/2018), Báo Tiền Phong (khai giảng 7/9/2026)'],['Về AI tạo sinh','datyso.com, indivisys.vn, fpt.ai (theo báo cáo)'],['Tài liệu gốc','Báo cáo kết thúc học phần Trí tuệ nhân tạo và các ứng dụng, Nhóm 7, lớp 26GD']].forEach(function(x){var li=el('li');li.appendChild(el('b',null,x[0]));li.appendChild(el('span',null,x[1]));u.appendChild(li);});
+   T(d,'p','src','Trang này là sản phẩm học tập, không phải trang chính thức của nhà trường hay khu du lịch. Thông tin có thể thay đổi, hãy xem nguồn chính thức.');return d;},
+ function(){var d=pg();T(d,'span','kick','Lời kết');T(d,'h3',null,'Nhóm rút ra điều gì?');list(d,['Bộ sưu tập ảnh đặc trưng Thác Đá Hàn đã hoàn thành, gồm ảnh AI dàn dựng và ảnh thật, đi kèm quy tắc đồng bộ và công thức viết prompt.','AI rút ngắn thời gian từ ý tưởng đến hình ảnh, nhưng phán đoán điều gì đúng với thực tế phải thuộc về con người.','Nhóm học được cách viết prompt có cấu trúc, thiết kế khảo sát và đọc kết quả, quản lý nguồn và trách nhiệm khi dùng AI, và làm việc nhóm.']);T(d,'p',null,'Bạn thấy Thác Đá Hàn và MIT qua bộ ảnh này thế nào? Một phút trả lời khảo sát giúp nhóm biết nhiều người nhận ra tên trường đến đâu.');var a=el('a','bk-btn','Làm khảo sát 1 phút');a.href='#survey';a.style.alignSelf='flex-start';d.appendChild(a);return d;},
+ function(){var d=pg('backcover');T(d,'span','kick','Cảm ơn bạn đã lật đến trang cuối');var t=T(d,'div','cv-title');t.appendChild(el('span','cv-s bc-s','HẸN GẶP LẠI'));t.appendChild(el('span','cv-m','ở Thác Đá Hàn'));
+   var f=T(d,'div','bc-fall');f.appendChild(el('span','bc-pill','Thác Đá Hàn × MIT'));
+   var m=T(d,'div','bc-meta');m.appendChild(el('p','cv-by','Sản phẩm học tập của Nhóm 7, lớp 26GD'));m.appendChild(el('p','cv-sub','Khoa Công nghệ Kỹ thuật · Trường Đại học Công nghệ Miền Đông'));m.appendChild(el('p','cv-sub','Học phần Trí tuệ nhân tạo và các ứng dụng · Năm học 2026–2027'));m.appendChild(el('p','cv-sub bc-note','Không phải trang chính thức của nhà trường hay khu du lịch. Ảnh AI chỉ để minh họa.'));
+   var r=T(d,'div','bc-btns');var s=el('a','bk-btn','Làm khảo sát');s.href='#survey';var b=el('button','bk-btn alt','Đọc lại từ đầu');b.type='button';b.addEventListener('click',function(){go(0);});r.appendChild(s);r.appendChild(b);return d;}
 ];
 var N=PAGES.length,LV=Math.ceil(N/2),f=0,cur=0,mode='',book,leaves=[],flat=[],lab,prev,next,dir=1;
 function numTag(d,i){if(i>0)d.appendChild(el('span','pn',String(i+1)));return d;}
